@@ -4,7 +4,7 @@ from typing import Optional
 
 class Settings(BaseSettings):
     # Database
-    DATABASE_URL: str = "postgresql://postgres:password@localhost:5432/datalens"
+    DATABASE_URL: str 
     
     # Redis
     REDIS_URL: str = "redis://localhost:6379"
@@ -15,7 +15,7 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24  # 24 hours
     
     # AI
-    GROQ_API_KEY: str = ""
+    GROQ_API_KEY: str 
     
     # GCP Cloud Storage
     GCP_PROJECT_ID: str = ""
