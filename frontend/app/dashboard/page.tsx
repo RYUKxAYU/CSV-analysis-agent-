@@ -49,7 +49,11 @@ export default function DashboardPage() {
       // Create a new session with the uploaded file
       const response = await sessionsAPI.create({
         file_id: fileId,
-        title: filename.replace(/\.(csv|xlsx)$/i, '').replace(/_/g, ' ').title() + ' Analysis'
+        title:
+          filename
+          .replace(/\.(csv|xlsx)$/i, '')
+          .replace(/_/g, ' ')
+          .replace(/\b\w/g, (char) => char.toUpperCase()) + ' Analysis'
       });
       
       const session = response.data.session;
