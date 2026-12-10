@@ -1,6 +1,7 @@
 from db.connection import get_pool
 from typing import Optional
 import uuid
+import json
 
 
 async def create_file_record(data: dict) -> dict:
@@ -14,7 +15,7 @@ async def create_file_record(data: dict) -> dict:
         """, 
             data["id"], data["user_id"], data["original_name"], data["storage_path"],
             data.get("gcs_object_name"), data.get("row_count"), 
-            str(data.get("column_names", [])), data.get("file_size_bytes", 0)
+            json.dumps(data.get("column_names", [])), data.get("file_size_bytes", 0)
         )
         return dict(row)
 
