@@ -42,9 +42,9 @@ def build_agent_with_memory(file_id: str, chat_history: list):
     # Add chat history to memory
     for msg in chat_history:
         if msg["role"] == "user":
-            memory.add_user_message(msg["content"])
+            memory.chat_memory.add_user_message(msg["content"])
         else:
-            memory.add_ai_message(msg["content"])
+            memory.chat_memory.add_ai_message(msg["content"])
 
     prompt = ChatPromptTemplate.from_messages([
         ("system", SYSTEM_PROMPT),
